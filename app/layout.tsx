@@ -1,23 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Noto_Sans_SC } from "next/font/google";
+import type { CSSProperties } from "react";
+import { LessonIntegration } from "@/components/lesson-integration";
 import "./globals.css";
 
-const notoSans = Noto_Sans_SC({
-  variable: "--font-ui",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 
 export const metadata: Metadata = {
   title: "训练助手",
   description: "组数记录、等长计时、组间休息控制。",
-  manifest: "/manifest.webmanifest",
+  manifest: `${basePath}/manifest.webmanifest`,
   applicationName: "训练助手",
   appleWebApp: {
     capable: true,
@@ -26,11 +17,8 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false },
   icons: {
-    icon: [
-      { url: "/icon?size=192", sizes: "192x192", type: "image/png" },
-      { url: "/icon?size=512", sizes: "512x512", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: `${basePath}/icon`, sizes: "512x512", type: "image/png" }],
+    apple: [{ url: `${basePath}/apple-icon`, sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -43,8 +31,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="zh-CN" className={`${notoSans.variable} ${ibmPlexMono.variable} h-full`}>
-      <body className="min-h-full font-sans antialiased">{children}</body>
+    <html
+      lang="zh-CN"
+      className="h-full"
+      style={{
+        "--font-ui": '"Noto Sans SC", "Microsoft YaHei", sans-serif',
+        "--font-mono": '"IBM Plex Mono", ui-monospace, monospace',
+      } as CSSProperties}
+    >
+      <body className="min-h-full font-sans antialiased">
+        <LessonIntegration />
+        {children}
+      </body>
     </html>
   );
 }
